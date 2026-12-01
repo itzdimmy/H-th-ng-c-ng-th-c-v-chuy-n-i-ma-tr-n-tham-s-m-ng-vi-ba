@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microwave Matrix Studio | Nhóm 8</title>
+
+<style>
+:root{--teal:#008689;--teal2:#00b8ae;--deep:#062f36;--ink:#e9fbf8;--muted:#a6c6c5;--panel:rgba(7,48,55,.78);--line:rgba(161,226,220,.17);--glow:0 18px 55px rgba(0,0,0,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.6 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;background:#062d34;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-3;background:radial-gradient(ellipse at 15% 15%,#00868966,transparent 35%),radial-gradient(ellipse at 85% 30%,#00b8ae35,transparent 30%),radial-gradient(ellipse at 55% 90%,#075b65,transparent 42%),linear-gradient(135deg,#041e27,#073b43 55%,#041d27);background-size:140% 140%;animation:bgshift 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.13;pointer-events:none;background-image:linear-gradient(rgba(190,255,248,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(190,255,248,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+@keyframes bgshift{to{background-position:100% 0,0 100%,100% 100%,0 0}}
+a{color:#8ff4e7;text-decoration:none}a:hover{color:white;text-decoration:underline}
+header{max-width:1280px;margin:auto;padding:22px 26px 12px;position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:11px;letter-spacing:2.2px;font-weight:850;color:#b8f4eb}.group{border:1px solid #8ce6dc55;background:#ffffff0b;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:750;color:#d7fffa}
+.hero{min-height:330px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:40px 0 32px}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-1.7px;margin:0 0 17px;max-width:720px;color:#f1fffc}
+.hero p{color:#b8d9d6;max-width:660px;margin:0;font-size:14px;line-height:1.85}.hero .chip{display:inline-flex;border:1px solid #6fe4d455;background:#00a39c22;color:#9af4e8;padding:6px 11px;border-radius:20px;font-size:10px;letter-spacing:1.3px;font-weight:800;margin-bottom:17px}
+.wavebox{height:255px;position:relative;border:1px solid #8bece333;border-radius:28px;background:linear-gradient(135deg,#ffffff0b,#00a89a12);overflow:hidden;box-shadow:inset 0 0 60px #00b8ae0d,0 22px 70px #00191d66}
+.wavebox:before,.wavebox:after{content:"";position:absolute;border:1px solid #8ceee522;border-radius:50%;width:250px;height:250px;left:50%;top:50%;transform:translate(-50%,-50%);animation:ring 5s ease-out infinite}
+.wavebox:after{animation-delay:2.5s}@keyframes ring{0%{width:70px;height:70px;opacity:.65}100%{width:360px;height:360px;opacity:0}}
+.wavebox svg{width:100%;height:100%;position:relative;z-index:1}.trace{stroke-dasharray:8 12;animation:trace 2.2s linear infinite}.trace.alt{animation-delay:-1.1s;opacity:.4}@keyframes trace{to{stroke-dashoffset:-80}}
+main{max-width:1280px;margin:auto;padding:0 26px 55px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:var(--glow);border-radius:18px;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.stat{padding:15px 17px}.stat:hover,.panel:hover{transform:translateY(-4px);border-color:#5ee4d477;box-shadow:0 22px 65px #00191d77,0 0 24px #00a89a17}
+.stat b{display:block;color:#91f0e4;font-size:14px}.stat span{font-size:10px;color:#9ab9b8}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start}
+.panel{overflow:hidden}.head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffff05}
+.head h2{font-size:15px;margin:0;color:#edfffc}.step{font-size:9px;letter-spacing:1px;color:#83eee1;background:#0086892b;border:1px solid #00aaa055;border-radius:20px;padding:5px 9px;font-weight:850}
+.body{padding:19px 20px}label{display:block;font-size:11px;color:#b5d3d1;font-weight:750;margin:0 0 7px}
+input,select{width:100%;border:1px solid #9ad5d033;border-radius:10px;padding:11px;background:#082f36;color:#eafffc;font:12px ui-monospace,monospace;outline:none;transition:.2s}
+input:focus,select:focus{border-color:#35d7c7;box-shadow:0 0 0 3px #00a89a22,0 0 20px #00a89a17}
+select option{background:#07363d}.config{display:grid;grid-template-columns:1fr 1fr;gap:13px}.full{grid-column:1/-1}.mt{margin-top:15px}.muted{font-size:10px;color:#89aaa9;margin-top:7px}
+.matrix{display:grid;gap:9px;margin-top:9px}.cell{position:relative}.cell small{position:absolute;top:4px;left:9px;color:#76a3a1;font-size:9px;pointer-events:none}.cell input{padding:20px 7px 8px;text-align:center}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{border:1px solid transparent;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}
+button:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 9px 24px #001b1e88}button:active{transform:scale(.98)}
+.primary{background:linear-gradient(120deg,#008689,#00b8ae);color:white;box-shadow:0 6px 20px #00868944}.soft{background:#0b6266;color:#bafff5;border-color:#35c8bc33}.ghost{background:#ffffff08;color:#b6d1d0;border-color:#ffffff22}
+.status{display:none;padding:10px 12px;border-radius:10px;margin-top:13px;font-size:11px}.ok{display:block;background:#0d614b55;color:#a8f5d1;border:1px solid #50d99a44}.err{display:block;background:#712d3155;color:#ffc4c4;border:1px solid #ff777744}
+.empty{text-align:center;padding:50px 12px;color:#83a5a4}.empty .symbol{font-size:38px;color:#5de0d2;text-shadow:0 0 25px #00c9ba;margin-bottom:9px;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
+.empty b{display:block;color:#c9e6e3;margin-bottom:4px}.tabs{display:flex;gap:7px;margin-bottom:14px}.tab{background:#ffffff0b;color:#9bbfbd;border-color:#ffffff15}.tab.active{background:#008689;color:white;border-color:#21c4b9}
+.out{display:none}.outgrid{display:grid;gap:8px;margin:10px 0 17px}.outcell{background:#052e35aa;border:1px solid #a5e1dc22;border-radius:10px;padding:11px 5px;text-align:center;min-width:0;transition:.2s}.outcell:hover{background:#0b5960;border-color:#5be3d4;transform:scale(1.035)}.outcell small{display:block;color:#83aaa7;font-size:9px}.outcell b{font:11px ui-monospace,monospace;color:#c8fff5;overflow-wrap:anywhere}
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.prop{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:10px;background:#ffffff06}.pill{display:inline-block;margin-top:6px;border-radius:20px;padding:3px 8px;background:#ffffff12;color:#b4ccca}.yes{background:#0c684e88;color:#aaffd3}.no{background:#773c3888;color:#ffd1c9}
+.note{background:#0086891c;border-left:3px solid #00b8ae;padding:11px 13px;margin-top:14px;border-radius:8px;color:#b5d4d1;font-size:10px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 14px}.section-title h2{font-size:21px;margin:0;color:#eafffc}.section-title p{font-size:10px;color:#8caeac;margin:0}
+.formulas{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formula-card{padding:18px 19px}.formula-card h3{font-size:13px;color:#a3f5e9;margin:0 0 9px}.formula-card p{font-size:10px;color:#9bbab8;margin:8px 0}.math{padding:11px 9px;border-radius:10px;background:#041f27a8;border:1px solid #8fe4dc19;overflow-x:auto;color:#e6fffb}.math mjx-container{font-size:105%!important;color:#e6fffb!important}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:16px 18px;font-size:11px;color:#a9c7c5}.source strong{color:#dffbf6}.source ol{padding-left:18px;margin:8px 0}.source li{padding:4px 0}.source .note{font-size:10px}
+footer{text-align:center;color:#729795;font-size:10px;padding:28px 0 4px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:32px}.wavebox{height:200px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:18px}.nav{align-items:flex-start;flex-direction:column}.hero{padding:32px 0 20px}main{padding:0 14px 35px}.body{padding:15px}.head{padding:14px}.config{grid-template-columns:1fr}.full{grid-column:auto}.formulas,.sources{grid-template-columns:1fr}.props{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}}
+
+
+/* Header xanh đậm để tiêu đề nổi rõ; phần công cụ bên dưới giữ nền sáng */
+:root{--teal:#087f83;--teal2:#19a6a0;--ink:#17363a;--muted:#71888a;--panel:#fff;--line:#dce9e7;--glow:0 9px 30px rgba(23,78,80,.07)}
+body{background:#f2f8f7;color:#17363a}
+body:before{content:none;background:none;animation:none}
+body:after{opacity:.025}
+header{max-width:none;padding:22px max(26px,calc((100vw - 1280px)/2)) 30px;background:linear-gradient(120deg,#063b43,#07565b 58%,#087f83);color:#fff;position:relative}
+.brand{color:#bdf6ef}.group{background:#ffffff14;color:#fff;border-color:#ffffff55}
+.hero{max-width:1280px;margin:auto;min-height:330px}
+h1{color:#fff}.hero p{color:#d5e9e7}.hero .chip{background:#ffffff17;color:#c8fff6;border-color:#ffffff55}
+.wavebox{background:linear-gradient(135deg,#0b555a,#087f83);border-color:#ffffff55;box-shadow:0 14px 35px #174e501c}
+main{position:relative}
+.stat,.panel{background:#fff;border-color:#dce9e7;backdrop-filter:none;box-shadow:0 9px 30px #174e5010}
+.stat:hover,.panel:hover{border-color:#91c9c5;box-shadow:0 14px 35px #174e5018}
+.stat b{color:#087f83}.stat span{color:#71888a}
+.head{background:#f8fbfa;border-bottom-color:#e3edeb}.head h2{color:#17363a}.step{color:#087f83;background:#e8f5f3;border-color:#d4e9e6}
+.body{color:#17363a}label{color:#536d70}input,select{background:#fbfefe;color:#17363a;border-color:#d5e4e2}select option{background:white;color:#17363a}
+input:focus,select:focus{border-color:#087f83;box-shadow:0 0 0 3px #00868918}
+.muted{color:#829698}.cell small{color:#8ba0a1}
+.primary{background:#087f83;color:white;box-shadow:0 5px 15px #087f8322}.soft{background:#e8f4f3;color:#08777a;border-color:#d6e9e6}.ghost{background:#f2f6f6;color:#5e777a;border-color:#dce9e7}
+.empty{color:#829699}.empty b{color:#4c686b}.empty .symbol{color:#087f83;text-shadow:none}
+.tab{background:#edf5f4;color:#557174;border-color:#dce9e7}.tab.active{background:#087f83;color:white}
+.outcell{background:#f5faf9;border-color:#e0edeb}.outcell small{color:#8ba0a2}.outcell b{color:#17363a}.outcell:hover{background:#e8f4f3;border-color:#8fc9c4}
+.prop{border-color:#dce9e7;background:#fff}.pill{background:#edf2f2;color:#738487}.yes{background:#e6f6ee;color:#178257}.no{background:#fff1ed;color:#b05a3c}
+.note{background:#f0f8f7;border-left-color:#087f83;color:#627a7e}
+.section-title h2{color:#173e42}.section-title p{color:#829698}
+.formula-card h3{color:#087f83}.formula-card p{color:#71888a}
+.math{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;background:#f4f9f8;border:1px solid #e1edeb;color:#14575a;font:15px/1.55 Georgia,'Times New Roman',serif;font-weight:600;white-space:normal;min-height:44px;text-align:center}
+.math .frac{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:stretch;text-align:center;line-height:1.2;margin:0 3px;min-width:max-content}
+.math .frac .num{padding:0 4px 3px;border-bottom:1.3px solid currentColor}
+.math .frac .den{padding:3px 4px 0}
+.math .matrix{display:inline-grid;grid-template-columns:auto auto;gap:4px 15px;padding:4px 12px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:5px}
+.math .matrix.one{grid-template-columns:auto}
+.math .eq{white-space:nowrap}.math .smallmath{font-size:.88em}
+.source{color:#627a7e}.source strong{color:#183e42}a{color:#087f83}a:hover{color:#075d60}
+footer{color:#84999a}
+@media(max-width:850px){header{padding-left:18px;padding-right:18px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand">MICROWAVE NETWORK STUDIO</div><div class="group">KỸ THUẬT SIÊU CAO TẦN · NHÓM 8</div></div>
+<div class="hero"><div><div class="chip">MÔ PHỎNG CHUYỂN ĐỔI THAM SỐ MẠNG VI BA</div><h1>Hệ thống công thức và chuyển đổi ma trận tham số mạng vi ba</h1><p>Công cụ trực quan hóa phép chuyển đổi giữa ma trận dẫn nạp \\([Y]\\), ma trận truyền đạt \\([ABCD]\\) và ma trận tán xạ \\([S]\\). Nhập dữ liệu phức, tính toán tức thời, quan sát kết quả và kiểm tra các tính chất vật lý của mạng.</p></div>
+<div class="wavebox" aria-label="Sơ đồ minh họa mạng vi ba nhiều cửa">
+<svg viewBox="0 0 520 250" role="img" aria-label="Mạng vi ba nhiều cửa với các cổng 1 đến 4" fill="none">
+<defs>
+ <linearGradient id="netgrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8effe8"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+ <filter id="softglow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g stroke="#c7fff5" stroke-opacity=".22" stroke-width="1">
+ <path d="M20 125H500M260 20V230"/>
+ <path d="M85 30V220M435 30V220" stroke-dasharray="3 8"/>
+</g>
+<g stroke="url(#netgrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M22 125H150M370 125H498"/>
+ <path d="M260 20V66M260 184V230"/>
+ <rect x="150" y="66" width="220" height="118" rx="18" fill="#073e46" fill-opacity=".52"/>
+ <path d="M178 96H342M178 154H342M178 96L342 154M178 154L342 96" stroke-opacity=".78"/>
+ <circle cx="260" cy="125" r="23" fill="#0b6266" stroke-width="2"/>
+ <path d="M250 125H270M260 115V135" stroke-width="2"/>
+</g>
+<g fill="#cafff5" stroke="#0b6266" stroke-width="2" filter="url(#softglow)">
+ <circle cx="150" cy="125" r="6"/><circle cx="370" cy="125" r="6"/>
+ <circle cx="260" cy="66" r="6"/><circle cx="260" cy="184" r="6"/>
+</g>
+<g fill="#eafffb" font-size="12" font-weight="700">
+ <text x="20" y="108">CỔNG 1</text><text x="405" y="108">CỔNG 2</text>
+ <text x="277" y="48">CỔNG 3</text><text x="277" y="211">CỔNG 4</text>
+ <text x="260" y="18" text-anchor="middle" font-size="10" letter-spacing="1.5">MẠNG VI BA N CỬA</text>
+ <text x="260" y="242" text-anchor="middle" font-size="10">MA TRẬN THAM SỐ [Y] · [S]</text>
+</g>
+<g stroke="#bafff2" stroke-width="1.8" stroke-linecap="round">
+ <path d="M135 119L150 125L135 131M385 119L370 125L385 131"/>
+ <path d="M254 80L260 66L266 80M254 170L260 184L266 170"/>
+</g>
+</svg></div></div></header>
+<main>
+<section class="stats"><div class="stat"><b>\\([Y]\\leftrightarrow[S]\\)</b><span>Mạng N cửa · N ≥ 2</span></div><div class="stat"><b>\\([ABCD]\\leftrightarrow[S]\\)</b><span>Mạng hai cửa · 2 × 2</span></div><div class="stat"><b>\\(Z_0=50\\,\\Omega\\)</b><span>Trở kháng chuẩn mặc định</span></div><div class="stat"><b>JavaScript ES6</b><span>Tính toán trực tiếp trên trình duyệt</span></div></section>
+<section class="layout"><div class="panel"><div class="head"><h2>Thiết lập phép chuyển đổi</h2><span class="step">01 · INPUT</span></div><div class="body">
+<div class="config"><div class="full"><label>Phép chuyển đổi</label><select id="mode"><option value="Y2S">\\([Y]\\rightarrow[S]\\) · Mạng N cửa</option><option value="S2Y">\\([S]\\rightarrow[Y]\\) · Mạng N cửa</option><option value="A2S">\\([ABCD]\\rightarrow[S]\\) · Mạng hai cửa</option><option value="S2A">\\([S]\\rightarrow[ABCD]\\) · Mạng hai cửa</option></select></div><div><label>Trở kháng chuẩn Z₀ (Ω)</label><input id="z0" type="number" min=".000001" value="50" step="any"></div><div id="dimwrap"><label>Số cửa N</label><select id="dim"><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+<div class="mt"><label id="srcname">Ma trận nguồn [Y] (S)</label><div id="matrix" class="matrix"></div><div class="muted">Số phức hỗ trợ: <b>50</b>, <b>0.02j</b>, <b>−j</b>, <b>1−2j</b>, <b>3.5+0.4j</b>. Ma trận [Y] dùng đơn vị Siemens (S).</div></div>
+<div class="buttons"><button class="primary" id="go">Tính chuyển đổi ↗</button><button class="soft" id="p3">Mẫu suy hao 3 dB</button><button class="soft" id="pq">Mẫu đường truyền λ/4</button><button class="ghost" id="clear">Xóa dữ liệu</button></div><div id="status" class="status"></div></div></div>
+<div class="panel"><div class="head"><h2>Kết quả & đánh giá mạng</h2><span class="step">02 · OUTPUT</span></div><div class="body"><div id="empty" class="empty"><div class="symbol">∿</div><b>Chưa có kết quả tính toán</b><span>Nhập ma trận nguồn rồi chọn “Tính chuyển đổi”.</span></div><div id="out" class="out"><div class="tabs"><button class="tab active" data-view="cart">Cartesian (R + jX)</button><button class="tab" data-view="polar">Dạng cực (|M| ∠ θ)</button></div><label id="outtitle">Ma trận kết quả</label><div id="outgrid" class="outgrid"></div><label>Đánh giá tính chất vật lý</label><div id="props" class="props"></div><div id="note" class="note"></div></div></div></div></section>
+<div class="section-title"><h2>Nguyên lý & hệ công thức</h2><p>Các biểu thức sử dụng trong thuật toán chuyển đổi</p></div>
+
+<section class="formulas">
+<div class="panel formula-card"><h3>01 · Quan hệ cơ sở của mạng</h3>
+<p>Phương trình dẫn nạp và phương trình sóng tán xạ:</p>
+<div class="math"><span class="eq"><b>I</b> = <b>Y</b><b>V</b></span></div>
+<div class="math"><span class="eq"><b>b</b> = <b>S</b><b>a</b></span></div>
+<p>Với chuẩn hóa theo trở kháng tham chiếu thực Z₀:</p>
+<div class="math"><span class="eq"><b>V</b> = √Z₀ (<b>a</b> + <b>b</b>)</span></div>
+<div class="math"><span class="eq"><b>I</b> = <span class="frac"><span class="num">1</span><span class="den">√Z₀</span></span>(<b>a</b> − <b>b</b>)</span></div></div>
+
+<div class="panel formula-card"><h3>02 · Chuyển đổi ma trận [Y] ↔ [S]</h3>
+<p>Áp dụng cho mạng N cửa, với Iₙ là ma trận đơn vị cấp N:</p>
+<div class="math"><span class="eq"><b>S</b> = (<b>I</b>ₙ + Z₀<b>Y</b>)⁻¹(<b>I</b>ₙ − Z₀<b>Y</b>)</span></div>
+<div class="math"><span class="eq"><b>Y</b> = <span class="frac"><span class="num">1</span><span class="den">Z₀</span></span>(<b>I</b>ₙ − <b>S</b>)(<b>I</b>ₙ + <b>S</b>)⁻¹</span></div>
+<p>Thứ tự nhân ma trận được giữ đúng như biểu thức; các ma trận nghịch đảo phải tồn tại.</p></div>
+
+<div class="panel formula-card"><h3>03 · Chuyển đổi ma trận [ABCD] → [S]</h3>
+<p>Dành cho mạng hai cửa theo quy ước [V₁, I₁]ᵀ = [ABCD][V₂, −I₂]ᵀ.</p>
+<div class="math"><span class="eq">Δ = A + <span class="frac"><span class="num">B</span><span class="den">Z₀</span></span> + CZ₀ + D</span></div>
+<div class="math"><span class="eq">S₁₁ = <span class="frac"><span class="num">A + <span class="frac"><span class="num">B</span><span class="den">Z₀</span></span> − CZ₀ − D</span><span class="den">Δ</span></span></span></div>
+<div class="math"><span class="eq">S₁₂ = <span class="frac"><span class="num">2(AD − BC)</span><span class="den">Δ</span></span>,　S₂₁ = <span class="frac"><span class="num">2</span><span class="den">Δ</span></span></span></div>
+<div class="math"><span class="eq">S₂₂ = <span class="frac"><span class="num">−A + <span class="frac"><span class="num">B</span><span class="den">Z₀</span></span> − CZ₀ + D</span><span class="den">Δ</span></span></span></div></div>
+
+<div class="panel formula-card"><h3>04 · Chuyển đổi ma trận [S] → [ABCD]</h3>
+<p>Điều kiện áp dụng: S₂₁ ≠ 0.</p>
+<div class="math"><span class="eq">A = <span class="frac"><span class="num">(1 + S₁₁)(1 − S₂₂) + S₁₂S₂₁</span><span class="den">2S₂₁</span></span></span></div>
+<div class="math"><span class="eq">B = Z₀ <span class="frac"><span class="num">(1 + S₁₁)(1 + S₂₂) − S₁₂S₂₁</span><span class="den">2S₂₁</span></span></span></div>
+<div class="math"><span class="eq">C = <span class="frac"><span class="num">1</span><span class="den">Z₀</span></span><span class="frac"><span class="num">(1 − S₁₁)(1 − S₂₂) − S₁₂S₂₁</span><span class="den">2S₂₁</span></span></span></div>
+<div class="math"><span class="eq">D = <span class="frac"><span class="num">(1 − S₁₁)(1 + S₂₂) + S₁₂S₂₁</span><span class="den">2S₂₁</span></span></span></div></div>
+
+<div class="panel formula-card"><h3>05 · Kiểm tra tính chất mạng</h3>
+<p>Tương hỗ:</p><div class="math"><span class="eq"><b>S</b> = <b>S</b>ᵀ</span></div>
+<p>Đối xứng hai cửa:</p><div class="math"><span class="eq">S₁₁ = S₂₂　(và S₁₂ = S₂₁)</span></div>
+<p>Không tiêu tán (ma trận Unita):</p><div class="math"><span class="eq"><b>S</b>†<b>S</b> = <b>I</b></span></div>
+<p>Chương trình dùng dung sai số học 10⁻⁴ khi đánh giá.</p></div>
+
+<div class="panel formula-card"><h3>06 · Ví dụ kiểm chứng trong báo cáo</h3>
+<p>Bộ suy hao 3 dB lý tưởng, phối hợp và đối xứng:</p>
+<div class="math"><span class="eq">S₁₁ = S₂₂ = 0,　|S₂₁| = |S₁₂| ≈ 0,7079</span></div>
+<p>Đường truyền lý tưởng có chiều dài λ/4, Zc = Z₀:</p>
+<div class="math"><span class="eq"><b>ABCD</b> = <span class="matrix"><span>0</span><span>jZ₀</span><span>j/Z₀</span><span>0</span></span></span></div>
+<div class="math"><span class="eq">S₁₁ = S₂₂ = 0,　S₂₁ = S₁₂ = −j</span></div></div>
+</section>
+<div class="section-title"><h2>Nguồn tài liệu & công nghệ</h2><p>Tài liệu tham khảo được liệt kê trong báo cáo của Nhóm 8</p></div>
+<section class="sources">
+<div class="panel source"><strong>Tài liệu chuyên ngành</strong><ol><li>David M. Pozar, <i>Microwave Engineering</i>, 4th ed., John Wiley & Sons, 2011. Mục 4.2, 4.3 và 4.4: ma trận trở kháng/dẫn nạp, ma trận tán xạ và ma trận truyền đạt.</li><li>Reinhold Ludwig & Gene Bogdanov, <i>RF Circuit Design: Theory and Applications</i>, 2nd ed., Prentice Hall, 2008. Chương 4, tr. 212–218.</li><li>Devendra K. Misra, <i>Radio-Frequency and Microwave Communication Circuits: Analysis and Design</i>, 2nd ed., John Wiley & Sons, 2004. Chương 6, tr. 185–198.</li><li>Bài giảng Kỹ thuật siêu cao tần – nội dung mạng nhiều cửa và ma trận tán xạ, tài liệu học phần được sử dụng trong báo cáo.</li></ol><div class="note">Các công thức trên được trình bày theo nội dung lý thuyết và quy ước đã sử dụng trong báo cáo. Đối với phép [ABCD] ↔ [S], cần giữ thống nhất quy ước chiều dòng điện tại cửa 2.</div></div>
+<div class="panel source"><strong>Công nghệ, mã nguồn và ứng dụng tham chiếu</strong><ol><li>Giao diện mô phỏng này: HTML5, CSS3, JavaScript ES6; phép toán số phức và ma trận thực hiện phía trình duyệt.</li><li>Công thức được chuyển sang dạng ký hiệu HTML/Unicode tĩnh, hiển thị trực tiếp không cần thư viện ngoài hoặc kết nối Internet.</li><li>Kho mã nguồn được dẫn trong báo cáo: <a href="https://github.com/lamhg5743-ux/ch-ng-3-ph-n-3" target="_blank" rel="noopener">GitHub – Nhóm 8</a>.</li><li>Ứng dụng chuyển đổi được dẫn trong báo cáo: <a href="https://lamhg5743-ux.github.io/ch-ng-3-ph-n-3/converter.html" target="_blank" rel="noopener">Microwave Matrix Converter</a>.</li></ol><div class="note">Phạm vi: lý thuyết [Y] ↔ [S] hỗ trợ N cửa; [ABCD] ↔ [S] dành cho mạng hai cửa. Bản mô phỏng này mở rộng lưới [Y]/[S] lên N = 2–5 để minh họa phần lý thuyết; giao diện phần mềm tham chiếu trong báo cáo chủ yếu thao tác ma trận 2 × 2.</div></div>
+</section>
+<footer>KỸ THUẬT SIÊU CAO TẦN · NHÓM 8 · MICROWAVE NETWORK STUDIO</footer></main>
+<script>
+const C=(re=0,im=0)=>({re,im}),add=(a,b)=>C(a.re+b.re,a.im+b.im),sub=(a,b)=>C(a.re-b.re,a.im-b.im),mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),abs=a=>Math.hypot(a.re,a.im),conj=a=>C(a.re,-a.im),sc=(a,k)=>C(a.re*k,a.im*k),div=(a,b)=>{let d=b.re*b.re+b.im*b.im;if(d<1e-28)throw Error("Mẫu số bằng 0 hoặc quá nhỏ.");return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)};
+const zero=n=>Array.from({length:n},()=>Array.from({length:n},()=>C())),eye=n=>{let a=zero(n);for(let i=0;i<n;i++)a[i][i]=C(1);return a},plus=(A,B)=>A.map((r,i)=>r.map((v,j)=>add(v,B[i][j]))),minus=(A,B)=>A.map((r,i)=>r.map((v,j)=>sub(v,B[i][j]))),times=(A,k)=>A.map(r=>r.map(v=>sc(v,k))),mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>add(s,mul(v,B[k][j])),C())));
+function inv(A){let n=A.length,E=eye(n),M=A.map((r,i)=>[...r,...E[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(abs(M[r][c])>abs(M[p][c]))p=r;if(abs(M[p][c])<1e-12)throw Error("Ma trận suy biến hoặc gần suy biến: không thể nghịch đảo.");[M[c],M[p]]=[M[p],M[c]];let v=M[c][c];M[c]=M[c].map(x=>div(x,v));for(let r=0;r<n;r++)if(r!==c){let f=M[r][c];M[r]=M[r].map((x,j)=>sub(x,mul(f,M[c][j])));}}return M.map(r=>r.slice(n))}
+function parse(input){
+ let s=String(input??"").toLowerCase().replace(/\s+/g,"").replace(/i/g,"j");
+ if(!s)throw Error("Có ô ma trận đang để trống.");
+ // Chuẩn hóa j2 / -j2 / +j0.5 thành 2j / -2j / +0.5j.
+ s=s.replace(/(^|[+-])j((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)/g,(_,sign,n)=>(sign||"")+n+"j");
+ // Tách các hạng tử theo dấu, không tách dấu của số mũ e±n.
+ const terms=s.match(/[+-]?[^+-]+/g);
+ if(!terms||terms.join("")!==s)throw Error("Định dạng số phức không hợp lệ: "+input);
+ let re=0,im=0;
+ for(let term of terms){
+   const imaginary=term.includes("j");
+   if(imaginary){
+     if((term.match(/j/g)||[]).length!==1||!term.endsWith("j"))throw Error("Định dạng số phức không hợp lệ: "+input);
+     let c=term.slice(0,-1); if(c===""||c==="+")c="1"; else if(c==="-")c="-1";
+     if(!/^[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/.test(c))throw Error("Định dạng số phức không hợp lệ: "+input);
+     im+=Number(c);
+   }else{
+     if(!/^[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)$/.test(term))throw Error("Định dạng số phức không hợp lệ: "+input);
+     re+=Number(term);
+   }
+ }
+ if(!Number.isFinite(re)||!Number.isFinite(im))throw Error("Giá trị số phức phải là số hữu hạn.");
+ return C(re,im);
+}
+function fmt(x){let r=Math.abs(x.re)<5e-11?0:x.re,i=Math.abs(x.im)<5e-11?0:x.im;return `${r.toFixed(5)} ${i<0?"−":"+"} j${Math.abs(i).toFixed(5)}`}
+function polar(x){return `${abs(x).toFixed(5)} ∠ ${(Math.atan2(x.im,x.re)*180/Math.PI).toFixed(2)}°`}
+function y2s(Y,z){let I=eye(Y.length),N=times(Y,z);return mm(inv(plus(I,N)),minus(I,N))}
+function s2y(S,z){let I=eye(S.length);return times(mm(minus(I,S),inv(plus(I,S))),1/z)}
+function a2s(T,z){let [[A,B],[c,D]]=T,d=add(add(A,div(B,C(z))),add(mul(c,C(z)),D));if(abs(d)<1e-12)throw Error("Mẫu số Δ xấp xỉ 0.");let det=sub(mul(A,D),mul(B,c));return [[div(sub(add(A,div(B,C(z))),add(mul(c,C(z)),D)),d),div(sc(det,2),d)],[div(C(2),d),div(add(sub(div(B,C(z)),mul(c,C(z))),sub(D,A)),d)]]}
+function s2a(S,z){let [[a,b],[c,d]]=S;if(abs(c)<1e-12)throw Error("|S₂₁| < 10⁻¹²: mạng cách ly, [ABCD] không xác định.");let den=sc(c,2),p=mul(b,c);return [[div(add(mul(add(C(1),a),sub(C(1),d)),p),den),sc(div(sub(mul(add(C(1),a),add(C(1),d)),p),den),z)],[sc(div(sub(mul(sub(C(1),a),sub(C(1),d)),p),den),1/z),div(add(mul(sub(C(1),a),add(C(1),d)),p),den)]]}
+function check(S){let n=S.length,t=1e-4,near=(a,b)=>abs(sub(a,b))<=t,rec=true,sym=true,loss=true;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!near(S[i][j],S[j][i]))rec=false;sym=rec;if(n===2)sym=sym&&near(S[0][0],S[1][1]);else for(let i=1;i<n;i++)if(!near(S[i][i],S[0][0]))sym=false;for(let i=0;i<n;i++)for(let j=0;j<n;j++){let v=C();for(let k=0;k<n;k++)v=add(v,mul(conj(S[k][i]),S[k][j]));if(!near(v,i===j?C(1):C()))loss=false}return [rec,sym,loss]}
+const $=id=>document.getElementById(id);let view="cart",result=null;
+function nsize(){return ["A2S","S2A"].includes($("mode").value)?2:+$("dim").value}
+function makeGrid(vals){let n=nsize(),g=$("matrix");g.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;g.innerHTML="";for(let i=0;i<n;i++)for(let j=0;j<n;j++){let d=document.createElement("div");d.className="cell";d.innerHTML=`<small>M${i+1}${j+1}</small><input id="m${i}_${j}" placeholder="0">`;g.append(d);if(vals?.[i]?.[j]!==undefined)$(`m${i}_${j}`).value=vals[i][j]}let m=$("mode").value,src=m[0]==="Y"?"[Y]":m[0]==="A"?"[ABCD]":"[S]";$("srcname").textContent=`Ma trận nguồn ${src}${src==="[Y]"?" (S)":""} · ${n} × ${n}`;$("dimwrap").style.display=["Y2S","S2Y"].includes(m)?"block":"none"}
+function read(){let n=nsize(),a=zero(n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)a[i][j]=parse($(`m${i}_${j}`).value);return a}
+function status(s,cls){$("status").textContent=s;$("status").className="status "+cls}
+function draw(){let n=result.length;$("outgrid").style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;$("outgrid").innerHTML=result.map((r,i)=>r.map((v,j)=>`<div class="outcell"><small>M${i+1}${j+1}</small><b>${view==="cart"?fmt(v):polar(v)}</b></div>`).join("")).join("")}
+function show(M,kind,S){result=M;$("empty").style.display="none";$("out").style.display="block";$("outtitle").textContent=`Ma trận kết quả ${kind} · ${M.length} × ${M.length}`;draw();if(S){let p=check(S);$("props").innerHTML=["Tương hỗ","Đối xứng","Không tiêu tán"].map((x,i)=>`<div class="prop"><b>${x}</b><br><span class="pill ${p[i]?"yes":"no"}">${p[i]?"Đạt điều kiện":"Không đạt"}</span></div>`).join("")}else $("props").innerHTML='<div class="prop" style="grid-column:1/-1">Chỉ đánh giá các tính chất khi có ma trận [S].</div>';$("note").textContent=S?"Đánh giá với dung sai 10⁻⁴: [S]=[S]ᵀ; điều kiện đối xứng; [S]†[S]=[I].":"Kết quả tính bằng số phức. Chuyển đổi sang [S] để đánh giá tính chất mạng."}
+function run(){try{let z=+$("z0").value;if(!Number.isFinite(z)||z<=0)throw Error("Z₀ phải là số thực dương.");let M=read(),m=$("mode").value,R,kind,S=null;if(m==="Y2S"){R=y2s(M,z);kind="[S]";S=R}else if(m==="S2Y"){R=s2y(M,z);kind="[Y]";S=M}else if(m==="A2S"){R=a2s(M,z);kind="[S]";S=R}else{R=s2a(M,z);kind="[ABCD]";S=M}show(R,kind,S);status("Chuyển đổi thành công. Kết quả đã được cập nhật.","ok")}catch(e){status(e.message,"err")}}
+function reset(){makeGrid();result=null;$("out").style.display="none";$("empty").style.display="block";$("status").className="status"}
+$("mode").onchange=reset;$("dim").onchange=()=>makeGrid();$("go").onclick=run;$("clear").onclick=reset;
+$("p3").onclick=()=>{$("mode").value="Y2S";$("dim").value="2";makeGrid();let S=[[C(0),C(.7079)],[C(.7079),C(0)]],Y=s2y(S,+$("z0").value||50);Y.forEach((r,i)=>r.forEach((v,j)=>$(`m${i}_${j}`).value=fmt(v).replace(/\s/g,"")));run()};
+$("pq").onclick=()=>{$("mode").value="A2S";makeGrid([["0","j50"],["0.02j","0"]]);run()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");view=b.dataset.view;if(result)draw()});
+
+// Dọn ký hiệu LaTeX còn sót trong tiêu đề, nhãn và nút; không cần thư viện ngoài.
+function cleanInlineMath(s){
+ return s.replace(/\\\\/g,"\\")
+ .replace(/\\\[|\\\]|\\\(|\\\)/g,"")
+ .replace(/\\leftrightarrow/g,"↔").replace(/\\rightarrow/g,"→").replace(/\\leftarrow/g,"←")
+ .replace(/\\Omega/g,"Ω").replace(/\\lambda/g,"λ").replace(/\\geq/g,"≥").replace(/\\leq/g,"≤")
+ .replace(/\\neq/g,"≠").replace(/\\approx/g,"≈").replace(/\\times/g,"×").replace(/\\angle/g,"∠")
+ .replace(/\\quad|\\,|\\;/g," ").replace(/\\text\{([^{}]*)\}/g,"$1")
+ .replace(/\\mathbf\{([^{}]*)\}/g,"$1").replace(/\\mathrm\{([^{}]*)\}/g,"$1")
+ .replace(/\^\{?(-?\d+|T|dagger)\}?/g,(_,x)=>({"-1":"⁻¹","T":"ᵀ","dagger":"†"}[x]||x))
+ .replace(/_\{?([0-9]+)\}?/g,(_,x)=>[...x].map(c=>"₀₁₂₃₄₅₆₇₈₉"[+c]).join(""))
+ .replace(/\\[a-zA-Z]+/g,"").replace(/[{}]/g,"").replace(/\\/g,"").trim();
+}
+document.querySelectorAll("h1,h2,h3,p,label,button,option,.stat b,.stat span,.muted,.chip").forEach(el=>{
+ if(el.children.length===0) el.textContent=cleanInlineMath(el.textContent);
+});
+makeGrid([["0.02","-0.01"],["-0.01","0.02"]]);
+</script></body></html>
